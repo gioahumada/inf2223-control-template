@@ -1,0 +1,38 @@
+% --- Color Definitions ---
+\definecolor{codebackground}{RGB}{248, 248, 248}
+\definecolor{commentcolor}{RGB}{0, 128, 0}
+\definecolor{keywordcolor}{RGB}{0, 0, 255}
+\definecolor{stringcolor}{RGB}{163, 21, 21}
+\definecolor{numbercolor}{RGB}{128, 128, 128}
+\definecolor{identifiercolor}{RGB}{0, 0, 0}
+\definecolor{framecolor}{RGB}{200, 200, 200}
+
+% --- Enhanced C Style Listings ---
+\lstdefinestyle{cstyle}{
+  language=C,
+  basicstyle=\ttfamily\small\color{identifiercolor},
+  numbers=none,
+  backgroundcolor=\color{codebackground},
+  frame=single,
+  rulecolor=\color{framecolor},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  breaklines=true,
+  upquote=true,
+  % Syntax highlighting
+  keywordstyle=\color{keywordcolor}\bfseries,
+  commentstyle=\color{commentcolor}\itshape,
+  stringstyle=\color{stringcolor},
+  % Additional keywords for C
+  morekeywords={struct, char, int, void},
+  % Improved formatting
+  captionpos=b,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  framexleftmargin=0.25em,
+  framexrightmargin=0.25em,
+  framextopmargin=0.25em,
+  framexbottommargin=0.25em
+}

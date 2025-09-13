@@ -1,0 +1,47 @@
+% --- Información evaluación ---
+\input{tex/info-evaluacion}
+
+% --- Enunciado ---
+\section*{Enunciado}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc lacinia mauris enim, non porta tellus hendrerit a. Interdum et malesuada fames ac ante ipsum primis in faucibus. Aliquam erat volutpat. Vestibulum viverra ex quis mauris tristique, eget ullamcorper erat euismod. Nunc erat nisi, euismod scelerisque mattis ut, elementum nec sapien. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Phasellus libero mi, condimentum at leo ornare, imperdiet vulputate lectus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec consectetur nec enim quis molestie.
+
+Nunc lacinia molestie pharetra. Cras sed urna pretium, cursus ex vel, sollicitudin quam. Suspendisse potenti. Fusce iaculis turpis massa, ut cursus leo euismod eget. Fusce dignissim mi et sem accumsan tincidunt. In magna erat, venenatis non lobortis non, pulvinar non arcu. In ac ligula odio. Donec pharetra sit amet mauris sed mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eu fermentum enim. Nulla facilisi. Proin fringilla, dolor vel egestas pretium, sapien nisl ultrices ex, a hendrerit risus felis at lacus. Donec justo lectus, eleifend ut egestas sit amet, suscipit ac mauris. Morbi mollis massa non rhoncus mattis.
+
+\vspace{0.5em}
+
+\begin{lstlisting}[style=cstyle]
+// Estructuras de ejemplo (lorem ipsum)
+struct LoremPedido {
+    int id;
+    char *cliente;
+    int monto;
+    char *estado;
+};
+
+struct LoremNodo {
+    struct LoremPedido *dato;
+    struct LoremNodo *sig;
+};
+
+struct LoremEntidad {
+    char *nombre;
+    char *descripcion;
+    struct LoremNodo *items;
+};
+
+struct LoremSistema {
+    struct LoremEntidad **entidades;
+    int total;
+};
+\end{lstlisting}
+
+Implemente la siguiente función (lorem ipsum):
+\vspace{0.5em}
+\begin{lstlisting}[style=cstyle]
+int lorem_calcularValorPorEstado(struct LoremSistema *sistema, const char *nombreEntidad, const char *estadoBuscado);
+\end{lstlisting}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras id tortor at ligula hendrerit posuere. Nunc non nibh quis arcu tincidunt tristique. Sed id nibh in purus imperdiet accumsan. Integer convallis, velit in ornare dapibus, mi velit commodo elit, sit amet iaculis purus felis et nulla. Suspendisse rhoncus laoreet feugiat. In euismod, tellus non pretium interdum, augue nibh faucibus quam, id eleifend elit augue id tortor. Donec luctus, est non suscipit sagittis, ligula massa bibendum nunc, et vulputate risus augue sed ipsum.
+
+% --- Consideraciones ---
+\input{tex/consideraciones}

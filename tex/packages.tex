@@ -1,0 +1,43 @@
+% --- Packages ---
+\usepackage[spanish]{babel}
+% XeLaTeX/LuaLaTeX fonts
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+% Book Antiqua from local files in tex/fonts
+\setmainfont[
+  Path=tex/fonts/,
+  Extension=.ttf,
+  UprightFont=bookantiqua,
+  BoldFont=bookantiqua_bold,
+  ItalicFont=bookantiqua,
+  ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont=bookantiqua_bold,
+  BoldItalicFeatures={FakeSlant=0.2},
+]{bookantiqua}
+% Use same family for sans to keep consistency
+\setsansfont[
+  Path=tex/fonts/,
+  Extension=.ttf,
+  UprightFont=bookantiqua,
+  BoldFont=bookantiqua_bold,
+  ItalicFont=bookantiqua,
+  ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont=bookantiqua_bold,
+  BoldItalicFeatures={FakeSlant=0.2},
+]{bookantiqua}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{afterpage}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+% Optional: better matching math font with Palatino-style
+% Math: keep default Latin Modern Math (no unicode-math dependency)

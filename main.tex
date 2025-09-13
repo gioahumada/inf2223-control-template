@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+% !BIB program = biber
+\documentclass[10pt]{article}
+
+% --- Import modular files ---
+\input{tex/packages}
+\input{tex/colors}
+\input{tex/setup}
+
+\begin{document}
+
+\thispagestyle{firstpage}
+% A partir de la página 2: sin header y sin holgura de header.
+% Cancelamos el espacio reservado por includehead con un \vspace* negativo.
+% Le restamos 2mm adicionales para igualar mejor el margen
+\afterpage{\pagestyle{empty}\vspace*{-\dimexpr\headheight+\headsep+10mm\relax}}
+\input{tex/content}
+
+\end{document}
