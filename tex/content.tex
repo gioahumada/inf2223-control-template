@@ -3,45 +3,85 @@
 
 % --- Enunciado ---
 \section*{Enunciado}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc lacinia mauris enim, non porta tellus hendrerit a. Interdum et malesuada fames ac ante ipsum primis in faucibus. Aliquam erat volutpat. Vestibulum viverra ex quis mauris tristique, eget ullamcorper erat euismod. Nunc erat nisi, euismod scelerisque mattis ut, elementum nec sapien. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Phasellus libero mi, condimentum at leo ornare, imperdiet vulputate lectus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec consectetur nec enim quis molestie.
+La cadena de videoclub BlockBuster ha decidido modernizar su sistema de gestión tras años de operación tradicional. El sistema debe manejar múltiples sucursales distribuidas por todo el país, cada una con su inventario específico de películas y base de clientes registrados.
 
-Nunc lacinia molestie pharetra. Cras sed urna pretium, cursus ex vel, sollicitudin quam. Suspendisse potenti. Fusce iaculis turpis massa, ut cursus leo euismod eget. Fusce dignissim mi et sem accumsan tincidunt. In magna erat, venenatis non lobortis non, pulvinar non arcu. In ac ligula odio. Donec pharetra sit amet mauris sed mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eu fermentum enim. Nulla facilisi. Proin fringilla, dolor vel egestas pretium, sapien nisl ultrices ex, a hendrerit risus felis at lacus. Donec justo lectus, eleifend ut egestas sit amet, suscipit ac mauris. Morbi mollis massa non rhoncus mattis.
+Cada sucursal se identifica por un código único y mantiene información sobre su ubicación (ciudad y dirección). Dentro de cada sucursal, existe un inventario dinámico de películas organizadas por categorías temáticas como  ``Acción'', ``Drama'', ``Comedia'', ``Terror'', entre otras. Cada película tiene características específicas: título, director, año de lanzamiento, duración en minutos y un estado que indica si está disponible o alquilada.
 
+El sistema también gestiona una base de clientes registrados de manera dinámica, donde cada cliente posee un número de identificación único, nombre completo, teléfono de contacto y un historial de alquileres. Este historial se mantiene como una lista que registra todas las transacciones realizadas por el cliente, incluyendo el código de la película alquilada, las fechas de alquiler y devolución separadas en día, mes y año para un mejor control administrativo.
+
+Para efectos de gestión de memoria, el sistema considera un máximo de 500 películas por sucursal (MAX\_PELICULAS) y un máximo de 200 clientes por sucursal (MAX\_CLIENTES). Estos límites permiten una asignación eficiente de recursos y facilitan la administración del inventario sin comprometer el rendimiento del sistema.
+
+La administración central de BlockBuster necesita generar reportes periódicos sobre el rendimiento de sus sucursales, específicamente identificando aquellas que han tenido una actividad de alquiler significativa en períodos determinados. Esto les permite tomar decisiones estratégicas sobre inventario, promociones y asignación de recursos.
 \vspace{0.5em}
 
 \begin{lstlisting}[style=cstyle]
-// Estructuras de ejemplo (lorem ipsum)
-struct LoremPedido {
-    int id;
-    char *cliente;
-    int monto;
-    char *estado;
+#define MAX_PELICULAS 500
+#define MAX_CLIENTES 200
+
+struct Pelicula {
+    int codigoPelicula;
+    char *titulo;
+    char *director;
+    int anioLanzamiento;
+    int duracionMinutos;
+    char *categoria;
+    int disponible; /* 1 si esta disponible, 0 si esta alquilada */
 };
 
-struct LoremNodo {
-    struct LoremPedido *dato;
-    struct LoremNodo *sig;
+struct FechaAlquiler {
+    int dia;
+    int mes;
+    int anio;
 };
 
-struct LoremEntidad {
-    char *nombre;
-    char *descripcion;
-    struct LoremNodo *items;
+struct FechaDevolucion {
+    int dia;
+    int mes;
+    int anio;
+    int devuelto; /* 1 si ha sido devuelto, 0 si aun no */
 };
 
-struct LoremSistema {
-    struct LoremEntidad **entidades;
-    int total;
+struct RegistroAlquiler {
+    int codigoPelicula;
+    struct FechaAlquiler *fechaAlquiler;
+    struct FechaDevolucion *fechaDevolucion;
+    struct RegistroAlquiler *siguiente;
+};
+
+struct Cliente {
+    int numeroCliente;
+    char *nombreCompleto;
+    char *telefono;
+    struct RegistroAlquiler *historialAlquileres;
+};
+
+struct Sucursal {
+    int codigoSucursal;
+    char *ciudad;
+    char *direccion;
+    struct Pelicula **inventario;
+    int totalPeliculas;
+    struct Cliente **clientes;
+    int totalClientes;
+};
+
+struct SistemaBlockBuster {
+    struct Sucursal **sucursales;
+    int totalSucursales;
 };
 \end{lstlisting}
 
-Implemente la siguiente función (lorem ipsum):
+Implemente la siguiente función:
 \vspace{0.5em}
 \begin{lstlisting}[style=cstyle]
-int lorem_calcularValorPorEstado(struct LoremSistema *sistema, const char *nombreEntidad, const char *estadoBuscado);
+int generarReporteSucursalesActivas(struct SistemaBlockBuster *sistema, int diaInicio, int mesInicio, int anioInicio, int diaFin, int mesFin, int anioFin, int umbralAlquileres)
 \end{lstlisting}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras id tortor at ligula hendrerit posuere. Nunc non nibh quis arcu tincidunt tristique. Sed id nibh in purus imperdiet accumsan. Integer convallis, velit in ornare dapibus, mi velit commodo elit, sit amet iaculis purus felis et nulla. Suspendisse rhoncus laoreet feugiat. In euismod, tellus non pretium interdum, augue nibh faucibus quam, id eleifend elit augue id tortor. Donec luctus, est non suscipit sagittis, ligula massa bibendum nunc, et vulputate risus augue sed ipsum.
+Esta función debe recibir un puntero al sistema principal de BlockBuster, una fecha de inicio (día, mes, año), una fecha de fin (día, mes, año) y un umbral mínimo de alquileres. La función debe recorrer todas las sucursales del sistema y, para cada una, contar cuántos alquileres se realizaron en el período especificado (entre la fecha de inicio y fin, ambas inclusive).
+Para determinar si un alquiler está dentro del período, debe revisar el historial de alquileres de todos los clientes de cada sucursal. Un alquiler se considera válido si su fecha de alquiler está dentro del rango especificado.
+La función debe retornar la cantidad total de sucursales que superaron o igualaron el umbral de alquileres en el período dado. Si no existen sucursales que cumplan el criterio, debe retornar 0.
 
 % --- Consideraciones ---
 \input{tex/consideraciones}
+
+\input{tex/solucion.tex}

@@ -1,0 +1,99 @@
+\newpage
+
+\section*{Solución propuesta}
+
+\begin{lstlisting}[style=cstyle]
+#include <stdio.h>
+#include <stdlib.h>
+
+int compararFechas(int dia1, int mes1, int anio1, int dia2, int mes2, int anio2) {
+    if (anio1 != anio2) return anio1 - anio2;
+    if (mes1 != mes2) return mes1 - mes2;
+    return dia1 - dia2;
+}
+
+int estaEnRangoFechas(struct FechaAlquiler *fechaAlquiler, 
+                      int diaInicio, int mesInicio, int anioInicio,
+                      int diaFin, int mesFin, int anioFin) {
+    int comparacionInicio, comparacionFin;
+    
+    if (fechaAlquiler == NULL) return 0;
+    
+    comparacionInicio = compararFechas(fechaAlquiler->dia, fechaAlquiler->mes, fechaAlquiler->anio,
+                                       diaInicio, mesInicio, anioInicio);
+    comparacionFin = compararFechas(fechaAlquiler->dia, fechaAlquiler->mes, fechaAlquiler->anio,
+                                    diaFin, mesFin, anioFin);
+    
+    return (comparacionInicio >= 0 && comparacionFin <= 0);
+}
+
+int contarAlquileresCliente(struct Cliente *cliente, 
+                           int diaInicio, int mesInicio, int anioInicio,
+                           int diaFin, int mesFin, int anioFin) {
+    struct RegistroAlquiler *actual;
+    int contador;
+    
+    if (cliente == NULL || cliente->historialAlquileres == NULL) return 0;
+    
+    contador = 0;
+    actual = cliente->historialAlquileres;
+    
+    while (actual != NULL) {
+        if (actual->fechaAlquiler && estaEnRangoFechas(actual->fechaAlquiler, 
+                                                       diaInicio, mesInicio, anioInicio,
+                                                       diaFin, mesFin, anioFin)) {
+            contador++;
+        }
+        actual = actual->siguiente;
+    }
+    
+    return contador;
+}
+
+int contarAlquilesSucursal(struct Sucursal *sucursal, 
+                          int diaInicio, int mesInicio, int anioInicio,
+                          int diaFin, int mesFin, int anioFin) {
+    int i, totalAlquileres;
+    
+    if (sucursal == NULL || sucursal->clientes == NULL) return 0;
+    
+    totalAlquileres = 0;
+    
+    for (i = 0; i < sucursal->totalClientes; i++) {
+        if (sucursal->clientes[i] != NULL) {
+            totalAlquileres += contarAlquileresCliente(sucursal->clientes[i], 
+                                                       diaInicio, mesInicio, anioInicio,
+                                                       diaFin, mesFin, anioFin);
+        }
+    }
+    
+    return totalAlquileres;
+}
+
+int generarReporteSucursalesActivas(struct SistemaBlockBuster *sistema, 
+                                   int diaInicio, int mesInicio, int anioInicio,
+                                   int diaFin, int mesFin, int anioFin,
+                                   int umbralAlquileres) {
+    int i, sucursalesActivas, alquileresEnPeriodo;
+    
+    if (sistema == NULL || sistema->sucursales == NULL) {
+        return 0;
+    }
+    
+    sucursalesActivas = 0;
+    
+    for (i = 0; i < sistema->totalSucursales; i++) {
+        if (sistema->sucursales[i] != NULL) {
+            alquileresEnPeriodo = contarAlquilesSucursal(sistema->sucursales[i], 
+                                                        diaInicio, mesInicio, anioInicio,
+                                                        diaFin, mesFin, anioFin);
+            
+            if (alquileresEnPeriodo >= umbralAlquileres) {
+                sucursalesActivas++;
+            }
+        }
+    }
+    
+    return sucursalesActivas;
+}
+\end{lstlisting}
